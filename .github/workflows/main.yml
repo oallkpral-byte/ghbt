@@ -20,8 +20,8 @@ jobs:
           yes | "$SDKM" --licenses > /dev/null || true
           "$SDKM" "platforms;android-35" "build-tools;35.0.0" "ndk;27.0.12077973"
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.0.12077973" >> $GITHUB_ENV
-      - name: Build Go bridge (wabridge.aar)
-        run: ./build_bridge.sh
+       - name: Build Go bridge (wabridge.aar)
+        run: bash build_bridge.sh
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.10.2'
